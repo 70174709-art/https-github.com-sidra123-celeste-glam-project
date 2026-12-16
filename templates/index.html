@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celeste Glam | Luxury Skincare & Cosmetics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root {
+      --dark-pink: #C2185B;
+      --baby-pink: #FCE4EC;
+      --baby-pink-mid: #F8BBD0;
+      --white: #FFFFFF;
+      --maroon: #6A0D2B;
+      --maroon-deep: #4A071D;
+      --text-dark: #2B0914;
+      --text-muted: #7A4B5A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .brand-logo { font-family: 'Playfair Display', serif; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--baby-pink-mid);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-logo {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--maroon);
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+    .brand-logo span { color: var(--dark-pink); font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--maroon);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .nav-btn:hover { background: var(--baby-pink); color: var(--dark-pink); }
+    .nav-btn.active {
+      background: var(--maroon);
+      color: var(--white);
+    }
+
+    .cart-trigger {
+      background: var(--dark-pink);
+      color: var(--white);
+      border: none;
+      padding: 9px 18px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.25s;
+    }
+    .cart-trigger:hover { background: var(--maroon); }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--baby-pink) 0%, var(--white) 55%, var(--baby-pink-mid) 100%);
+      padding: 70px 6%;
+      text-align: center;
+      border-bottom: 1px solid var(--baby-pink-mid);
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--white);
+      color: var(--dark-pink);
+      border: 1px solid var(--dark-pink);
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      color: var(--maroon);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--maroon);
+      color: var(--white);
+      border: none;
+      padding: 13px 28px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.25s;
+    }
+    .btn-primary:hover { background: var(--dark-pink); transform: translateY(-2px); }
+    .btn-outline {
+      background: var(--white);
+      color: var(--maroon);
+      border: 1.5px solid var(--maroon);
+      padding: 13px 28px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-outline:hover { background: var(--baby-pink); }
+
+    /* Category Banners */
+    .section-wrap { padding: 50px 6%; }
+    .section-title {
+      text-align: center;
+      font-size: 2.1rem;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 34px;
+      font-size: 0.95rem;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .cat-card {
+      background: var(--baby-pink);
+      border: 1.5px solid var(--baby-pink-mid);
+      border-radius: 18px;
+      padding: 34px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .cat-card:hover {
+      background: var(--maroon);
+      color: var(--white);
+      transform: translateY(-4px);
+    }
+    .cat-card:hover p { color: var(--baby-pink); }
+    .cat-card h3 { font-size: 1.55rem; margin-bottom: 8px; }
+    .cat-card p { font-size: 0.92rem; color: var(--text-muted); }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--baby-pink);
+      padding: 18px 22px;
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      border: 1px solid var(--baby-pink-mid);
+    }
+    .search-input, .filter-select {
+      padding: 10px 16px;
+      border-radius: 25px;
+      border: 1.5px solid var(--baby-pink-mid);
+      background: var(--white);
+      color: var(--text-dark);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-input { flex: 1; min-width: 220px; }
+    .search-input:focus, .filter-select:focus { border-color: var(--dark-pink); }
+
+    /* Product Grid & Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--white);
+      border: 1.5px solid var(--baby-pink-mid);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+    }
+    .product-card:hover {
+      border-color: var(--dark-pink);
+      box-shadow: 0 10px 25px rgba(106, 13, 43, 0.12);
+      transform: translateY(-3px);
+    }
+    .product-badge {
+      display: inline-block;
+      background: var(--baby-pink);
+      color: var(--dark-pink);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    /* Product Photo Container */
+    .product-visual {
+      position: relative;
+      height: 210px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--baby-pink-mid);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .product-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.35s ease;
+    }
+    .product-card:hover .product-photo {
+      transform: scale(1.05);
+    }
+
+    .product-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .product-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .product-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--dark-pink);
+      margin-bottom: 14px;
+    }
+    .product-footer {
+      border-top: 1px solid var(--baby-pink);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+    .add-btn {
+      background: var(--maroon);
+      color: var(--white);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-btn:hover { background: var(--dark-pink); }
+    .add-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+    /* Cart Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 9, 20, 0.45);
+      z-index: 200;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--white);
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--baby-pink);
+      gap: 10px;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--maroon);
+      background: var(--baby-pink);
+      color: var(--maroon);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .checkout-input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--baby-pink-mid);
+      margin-bottom: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .checkout-input:focus { border-color: var(--dark-pink); }
+
+    /* Floating Ask Celeste AI */
+    .ai-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, var(--maroon), var(--dark-pink));
+      color: var(--white);
+      border: none;
+      padding: 14px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 22px rgba(106, 13, 43, 0.35);
+      cursor: pointer;
+      z-index: 150;
+    }
+    .ai-window {
+      position: fixed;
+      bottom: 84px;
+      right: 24px;
+      width: 350px;
+      max-width: calc(100vw - 32px);
+      height: 450px;
+      background: var(--white);
+      border: 2px solid var(--maroon);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(43, 9, 20, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 160;
+    }
+    .ai-header {
+      background: var(--maroon);
+      color: var(--white);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+    .ai-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--baby-pink);
+    }
+    .msg-bubble {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      max-width: 85%;
+      white-space: pre-line;
+    }
+    .msg-bot {
+      background: var(--white);
+      color: var(--text-dark);
+      align-self: flex-start;
+      border: 1px solid var(--baby-pink-mid);
+    }
+    .msg-user {
+      background: var(--dark-pink);
+      color: var(--white);
+      align-self: flex-end;
+    }
+    .ai-input-row {
+      display: flex;
+      padding: 10px;
+      background: var(--white);
+      border-top: 1px solid var(--baby-pink-mid);
+      gap: 8px;
+    }
+    .ai-input-row input {
+      flex: 1;
+      border: 1px solid var(--baby-pink-mid);
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--maroon);
+      color: var(--baby-pink);
+      text-align: center;
+      padding: 32px 6%;
+      margin-top: 60px;
+    }
+    .footer h3 { color: var(--white); margin-bottom: 6px; }
+    .footer p { font-size: 0.85rem; opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    function ProductVisual({ product }) {
+      return (
+        <div className="product-visual">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="product-photo"
+          />
+        </div>
+      );
+    }
+
+    function ProductCard({ product, onAddToCart }) {
+      const inStock = (product.stock_qty ?? 50) > 0;
+      return (
+        <div className="product-card">
+          <div>
+            <span className="product-badge">{product.sub_category}</span>
+            <ProductVisual product={product} />
+            <div className="product-title">{product.name}</div>
+            <div className="product-desc">{product.description}</div>
+            <div className="product-meta">For: {product.skin_type}</div>
+          </div>
+          <div className="product-footer">
+            <span className="price">Rs. {Number(product.price).toLocaleString()}</span>
+            <button className="add-btn" disabled={!inStock} onClick={() => onAddToCart(product)}>
+              {inStock ? "+ Add to Bag" : "Out of Stock"}
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    function Navbar({ activePage, setActivePage, cartCount, openCart, totalProducts }) {
+      const pages = [
+        { key: "home", label: "Home" },
+        { key: "shop", label: `Shop All (${totalProducts})` },
+        { key: "skincare", label: "Skincare" },
+        { key: "makeup", label: "Makeup" }
+      ];
+
+      return (
+        <nav className="navbar">
+          <div className="brand-logo" onClick={() => setActivePage("home")}>
+            Celeste <span>Glam</span>
+          </div>
+          <div className="nav-links">
+            {pages.map(p => (
+              <button
+                key={p.key}
+                className={`nav-btn ${activePage === p.key ? "active" : ""}`}
+                onClick={() => setActivePage(p.key)}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+          <button className="cart-trigger" onClick={openCart}>
+            Bag ({cartCount})
+          </button>
+        </nav>
+      );
+    }
+
+    function HomePage({ products, setActivePage, onAddToCart }) {
+      const skincareCount = products.filter(p => p.category === "Skincare").length;
+      const makeupCount = products.filter(p => p.category === "Makeup").length;
+      const featured = products.slice(0, 8);
+
+      return (
+        <div>
+          <section className="hero">
+            <span className="hero-tag">Luxury Botanical & Glam Collection</span>
+            <h1>Where Velvet Radiance Meets Pure Skincare</h1>
+            <p>
+              Discover curated skincare essentials and high-pigment luxury makeup
+              crafted for timeless bridal & everyday glow.
+            </p>
+            <div className="hero-actions">
+              <button className="btn-primary" onClick={() => setActivePage("shop")}>
+                Explore Full Collection
+              </button>
+              <button className="btn-outline" onClick={() => setActivePage("skincare")}>
+                Shop Skincare
+              </button>
+            </div>
+          </section>
+
+          <section className="section-wrap">
+            <h2 className="section-title">Shop by Department</h2>
+            <p className="section-sub">Curated luxury formulas in our signature Celeste Glam palette</p>
+            <div className="cat-grid">
+              <div className="cat-card" onClick={() => setActivePage("skincare")}>
+                <h3>Skincare</h3>
+                <p>Cleansers, Serums, Moisturizers & Sun Care ({skincareCount} Items)</p>
+              </div>
+              <div className="cat-card" onClick={() => setActivePage("makeup")}>
+                <h3>Makeup</h3>
+                <p>Foundations, Highlighters, Lipsticks & Palettes ({makeupCount} Items)</p>
+              </div>
+            </div>
+
+            <h2 className="section-title">Featured Collection</h2>
+            <p className="section-sub">Handpicked customer favorites from Celeste Glam</p>
+            <div className="product-grid">
+              {featured.map(item => (
+                <ProductCard key={item.id} product={item} onAddToCart={onAddToCart} />
+              ))}
+            </div>
+          </section>
+        </div>
+      );
+    }
+
+    function CatalogPage({ title, subtitle, products, categoryFilter, onAddToCart }) {
+      const [search, setSearch] = useState("");
+      const [subCategory, setSubCategory] = useState("ALL");
+
+      useEffect(() => {
+        setSubCategory("ALL");
+        setSearch("");
+      }, [categoryFilter]);
+
+      const categoryProducts = categoryFilter === "ALL"
+        ? products
+        : products.filter(p => p.category === categoryFilter);
+
+      const subCategories = ["ALL", ...new Set(categoryProducts.map(p => p.sub_category))];
+
+      const filteredProducts = categoryProducts.filter(p => {
+        const matchesSub = subCategory === "ALL" || p.sub_category === subCategory;
+        const matchesSearch =
+          p.name.toLowerCase().includes(search.toLowerCase()) ||
+          p.description.toLowerCase().includes(search.toLowerCase());
+        return matchesSub && matchesSearch;
+      });
+
+      return (
+        <section className="section-wrap">
+          <h2 className="section-title">{title}</h2>
+          <p className="section-sub">{subtitle} — Showing {filteredProducts.length} products</p>
+
+          <div className="filter-bar">
+            <input
+              type="text"
+              className="search-input"
+              placeholder="Search by product name or skin concern..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <select
+              className="filter-select"
+              value={subCategory}
+              onChange={(e) => setSubCategory(e.target.value)}
+            >
+              {subCategories.map(sub => (
+                <option key={sub} value={sub}>
+                  {sub === "ALL" ? "All Sub-Categories" : sub}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="product-grid">
+            {filteredProducts.map(item => (
+              <ProductCard key={item.id} product={item} onAddToCart={onAddToCart} />
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    function CartDrawer({ isOpen, onClose, cart, updateQty, clearCart, refreshProducts }) {
+      const [custName, setCustName] = useState("");
+      const [phone, setPhone] = useState("");
+      const [city, setCity] = useState("Lahore");
+      const [loading, setLoading] = useState(false);
+
+      if (!isOpen) return null;
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const handleCheckout = async () => {
+        if (!custName.trim() || !phone.trim()) {
+          alert("Please enter your Name and Phone Number to complete your order!");
+          return;
+        }
+        setLoading(true);
+        try {
+          const res = await fetch("/api/checkout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              customer_name: custName,
+              phone: phone,
+              city: city,
+              cart: cart,
+              total: total
+            })
+          });
+          const data = await res.json();
+          if (res.ok) {
+            alert(`Thank you for shopping with Celeste Glam!\nOrder #${data.order_id} Confirmed.\nOrder Total: Rs. ${total.toLocaleString()}`);
+            clearCart();
+            refreshProducts();
+            onClose();
+          } else {
+            alert("Order Error: " + data.error);
+          }
+        } catch (err) {
+          alert("Server connection error!");
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      return (
+        <div className="drawer-overlay" onClick={onClose}>
+          <div className="drawer-box" onClick={(e) => e.stopPropagation()}>
+            <div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
+                <h3 style={{ color: "var(--maroon)", fontSize: "1.4rem" }}>Your Glam Bag</h3>
+                <button onClick={onClose} style={{ border: "none", background: "none", fontSize: "1.3rem", cursor: "pointer" }}>✕</button>
+              </div>
+
+              {cart.length === 0 ? (
+                <p style={{ color: "var(--text-muted)", marginTop: "40px", textAlign: "center" }}>
+                  Your bag is currently empty. Add your favorite luxury essentials!
+                </p>
+              ) : (
+                <div style={{ maxHeight: "42vh", overflowY: "auto" }}>
+                  {cart.map(item => (
+                    <div className="cart-item" key={item.id}>
+                      <div>
+                        <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>{item.name}</div>
+                        <div style={{ color: "var(--dark-pink)", fontSize: "0.85rem" }}>
+                          Rs. {(item.price * item.qty).toLocaleString()}
+                        </div>
+                      </div>
+                      <div className="qty-controls">
+                        <button className="qty-btn" onClick={() => updateQty(item.id, -1)}>-</button>
+                        <span>{item.qty}</span>
+                        <button className="qty-btn" onClick={() => updateQty(item.id, 1)}>+</button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {cart.length > 0 && (
+              <div style={{ borderTop: "1.5px solid var(--baby-pink-mid)", paddingTop: "14px" }}>
+                <input
+                  type="text"
+                  className="checkout-input"
+                  placeholder="Your Full Name *"
+                  value={custName}
+                  onChange={(e) => setCustName(e.target.value)}
+                />
+                <input
+                  type="text"
+                  className="checkout-input"
+                  placeholder="Phone Number (e.g. 0300-1234567) *"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+                <input
+                  type="text"
+                  className="checkout-input"
+                  placeholder="City"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                />
+
+                <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, fontSize: "1.1rem", margin: "10px 0 14px", color: "var(--maroon)" }}>
+                  <span>Subtotal</span>
+                  <span>Rs. {total.toLocaleString()}</span>
+                </div>
+                <button className="btn-primary" style={{ width: "100%" }} disabled={loading} onClick={handleCheckout}>
+                  {loading ? "Placing Order..." : "Proceed to Checkout"}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function AskCelesteAI() {
+      const [open, setOpen] = useState(false);
+      const [input, setInput] = useState("");
+      const [loading, setLoading] = useState(false);
+      const [messages, setMessages] = useState([
+        { role: "bot", text: "Welcome to Celeste Glam! Ask me for a personalized skincare routine, makeup recommendation, or product prices." }
+      ]);
+
+      const sendMessage = async () => {
+        if (!input.trim() || loading) return;
+        const userText = input.trim();
+        setMessages(prev => [...prev, { role: "user", text: userText }]);
+        setInput("");
+        setLoading(true);
+
+        try {
+          const res = await fetch("/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: userText })
+          });
+          const data = await res.json();
+          setMessages(prev => [...prev, { role: "bot", text: data.reply || "Let me check our catalog for you!" }]);
+        } catch (err) {
+          setMessages(prev => [...prev, { role: "bot", text: "Connection issue—please make sure Flask server is running." }]);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      return (
+        <>
+          <button className="ai-fab" onClick={() => setOpen(!open)}>
+            {open ? "Close Advisor" : "Ask Celeste AI"}
+          </button>
+
+          {open && (
+            <div className="ai-window">
+              <div className="ai-header">
+                <span>Celeste AI Beauty Advisor</span>
+                <span style={{ cursor: "pointer" }} onClick={() => setOpen(false)}>✕</span>
+              </div>
+              <div className="ai-messages">
+                {messages.map((m, idx) => (
+                  <div key={idx} className={`msg-bubble ${m.role === "user" ? "msg-user" : "msg-bot"}`}>
+                    {m.text}
+                  </div>
+                ))}
+                {loading && <div className="msg-bubble msg-bot">Curating recommendations...</div>}
+              </div>
+              <div className="ai-input-row">
+                <input
+                  type="text"
+                  placeholder="Ask about skincare, highlighter, lipsticks..."
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+                />
+                <button className="add-btn" onClick={sendMessage}>Send</button>
+              </div>
+            </div>
+          )}
+        </>
+      );
+    }
+
+    function App() {
+      const [products, setProducts] = useState([]);
+      const [activePage, setActivePage] = useState("home");
+      const [cart, setCart] = useState([]);
+      const [isCartOpen, setIsCartOpen] = useState(false);
+
+      const loadProducts = () => {
+        fetch("/api/products")
+          .then(res => res.json())
+          .then(data => setProducts(data))
+          .catch(err => console.error("Error loading products:", err));
+      };
+
+      useEffect(() => {
+        loadProducts();
+      }, []);
+
+      const handleAddToCart = (product) => {
+        setCart(prev => {
+          const existing = prev.find(item => item.id === product.id);
+          if (existing) {
+            return prev.map(item =>
+              item.id === product.id ? { ...item, qty: item.qty + 1 } : item
+            );
+          }
+          return [...prev, { ...product, qty: 1 }];
+        });
+      };
+
+      const updateQty = (id, delta) => {
+        setCart(prev =>
+          prev
+            .map(item => (item.id === id ? { ...item, qty: item.qty + delta } : item))
+            .filter(item => item.qty > 0)
+        );
+      };
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+
+      return (
+        <div>
+          <Navbar
+            activePage={activePage}
+            setActivePage={setActivePage}
+            cartCount={totalItems}
+            openCart={() => setIsCartOpen(true)}
+            totalProducts={products.length}
+          />
+
+          {activePage === "home" && (
+            <HomePage
+              products={products}
+              setActivePage={setActivePage}
+              onAddToCart={handleAddToCart}
+            />
+          )}
+
+          {activePage === "shop" && (
+            <CatalogPage
+              title="Complete Celeste Glam Catalog"
+              subtitle="Explore our curated skincare & luxury makeup collection"
+              products={products}
+              categoryFilter="ALL"
+              onAddToCart={handleAddToCart}
+            />
+          )}
+
+          {activePage === "skincare" && (
+            <CatalogPage
+              title="Skincare Collection"
+              subtitle="Cleansers, serums, moisturizers & sun protection"
+              products={products}
+              categoryFilter="Skincare"
+              onAddToCart={handleAddToCart}
+            />
+          )}
+
+          {activePage === "makeup" && (
+            <CatalogPage
+              title="Makeup Collection"
+              subtitle="Foundations, highlighters, palettes & signature lip essentials"
+              products={products}
+              categoryFilter="Makeup"
+              onAddToCart={handleAddToCart}
+            />
+          )}
+
+          <CartDrawer
+            isOpen={isCartOpen}
+            onClose={() => setIsCartOpen(false)}
+            cart={cart}
+            updateQty={updateQty}
+            clearCart={() => setCart([])}
+            refreshProducts={loadProducts}
+          />
+
+          <AskCelesteAI />
+
+          <footer className="footer">
+            <h3>Celeste Glam</h3>
+            <p>Luxury Skincare & Cosmetics • Crafted for Timeless Radiance</p>
+          </footer>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

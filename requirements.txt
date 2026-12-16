@@ -1,5 +1,5 @@
 flask
-pandas
+mysql-connector-python
 google-generativeai
 gunicorn
 pillow
